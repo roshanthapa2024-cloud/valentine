@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #f0c2c2;
+        overflow: hidden;
+        transition: background 0.5s;
+    }
+    .container {
+        text-align: center;
+        z-index: 2;
+    }
+    h1 {
+        font-size: 2rem;
+        color: #d91e18;
+        margin-bottom: 30px;
+    }
+    button {
+        font-size: 1.2rem;
+        padding: 10px 20px;
+        margin: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #d91e18;
+        color: white;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    button:hover {
+        transform: scale(1.1);
+    }
+    #message {
+        display: none;
+        font-size: 1.5rem;
+        color: #d91e18;
+        margin-top: 20px;
+    }
+    .heart {
+        width: 50px;
+        height: 50px;
+        background: red;
+        position: absolute;
+        clip-path: polygon(50% 0%, 61% 8%, 68% 18%, 70% 29%, 64% 40%, 50% 60%, 36% 40%, 30% 29%, 32% 18%, 39% 8%);
+        animation: float 10s linear infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(100vh) translateX(0);}
+        100% { transform: translateY(-100px) translateX(50px);}
+    }
+</style>
+</head>
+<body>
+<div class="container" id="mainContent">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+    <div id="message">
+        I knew you will say yes! 💖<br>
+        Olle Olley Mela Babu<br>
+        I love you so much my dear love ❤️
+    </div>
+</div>
+
+<img id="bgImage" src="336207067_2319732584873202_979262108369391868_n.jpg" style="display:none; position: fixed; width:100%; height:100%; top:0; left:0; z-index:1; object-fit: cover;">
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const message = document.getElementById('message');
+    const mainContent = document.getElementById('mainContent');
+    const bgImage = document.getElementById('bgImage');
+
+    // Move "No" button randomly when hovered
+    noBtn.addEventListener('mouseover', () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    });
+
+    // On clicking "Yes" show message and change background
+    yesBtn.addEventListener('click', () => {
+        mainContent.style.display = 'none';
+        bgImage.style.display = 'block';
+        document.body.style.background = 'none';
+        message.style.display = 'block';
+        document.body.innerHTML = `<div style="text-align:center; color:white; font-size:2rem; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);">
+            I knew you will say yes! 💖<br>
+            Olle Olley Mela Babu<br>
+            I love you so much my dear love ❤️
+        </div>`;
+    });
+
+    // Create multiple floating hearts
+    for(let i=0; i<15; i++){
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+        document.body.appendChild(heart);
+    }
+</script>
+</body>
+</html>
+
